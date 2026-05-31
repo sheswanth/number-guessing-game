@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game // Detective Mode</title>
+    <meta name="author" content="Gurram Sheswanth">
+    <meta name="copyright" content="© 2026 Gurram Sheswanth">
+    <link rel="icon" type="image/x-icon" href="detective.ico">
+
+
+
+    <!-- Google Fonts for premium design -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Courier+Prime:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Full-screen atmospheric ambient effect -->
+    <div class="noir-ambient"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+    
+    <div class="app-wrapper">
+        <div class="home-container" id="homeContainer">
+            <div class="detective-badge">
+                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="9" r="4"></circle>
+                    <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path>
+                    <line x1="8" y1="2" x2="16" y2="2"></line>
+                </svg>
+            </div>
+            <h1 class="glitch-title">Guess the Mystery Number!</h1>
+            <p class="subtitle">🕵️‍♂️ Detective Mode: Find the Number (1-100)!</p>
+            
+            <div class="difficulty-selector">
+                <button data-difficulty="easy" class="diff-btn">
+                    <span class="diff-title">Easy</span>
+                    <span class="diff-spec">10 attempts • 60s</span>
+                </button>
+                <button data-difficulty="medium" class="diff-btn">
+                    <span class="diff-title">Medium</span>
+                    <span class="diff-spec">7 attempts • 60s</span>
+                </button>
+                <button data-difficulty="hard" class="diff-btn">
+                    <span class="diff-title">Hard</span>
+                    <span class="diff-spec">5 attempts • 40s</span>
+                </button>
+            </div>
+
+            <div class="legend-card">
+                <h3 class="legend-title">PROXIMITY RADAR KEY</h3>
+                <div class="legend-grid">
+                    <div class="legend-item"><span class="emoji">❄️</span> <span class="lbl">Freezing Cold</span> <span class="val">(Diff &ge; 40)</span></div>
+                    <div class="legend-item"><span class="emoji">🌬️</span> <span class="lbl">Cold</span> <span class="val">(Diff 20-39)</span></div>
+                    <div class="legend-item"><span class="emoji">🔥</span> <span class="lbl">Warm</span> <span class="val">(Diff 10-19)</span></div>
+                    <div class="legend-item"><span class="emoji">🥵</span> <span class="lbl">Hot</span> <span class="val">(Diff 5-9)</span></div>
+                    <div class="legend-item"><span class="emoji">🩸</span> <span class="lbl">Burning Hot</span> <span class="val">(Diff &lt; 5)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-container glass-card" id="gameContainer" style="display: none;">
+            <div class="game-header">
+                <div class="timer metric-box">
+                    <span class="lbl">TIME LIMIT</span>
+                    <span class="val"><span id="timeDisplay">60</span>s</span>
+                </div>
+                <div class="attempts metric-box">
+                    <span class="lbl">INTEGRITY KEYS</span>
+                    <span class="val" id="attemptsCount">10</span>
+                </div>
+            </div>
+            
+            <h2 class="section-title">GUESS THE NUMBER</h2>
+            
+            <div class="input-section">
+                <div class="input-container">
+                    <span class="input-prefix">&gt;</span>
+                    <input type="number" id="guessInput" placeholder="1-100" min="1" max="100" autofocus>
+                </div>
+                <button id="submitGuess" class="btn-submit">DECRYPT KEY</button>
+            </div>
+            
+            <div class="feedback-area">
+                <div id="message" class="message-feed">READY TO DETECT CODES...</div>
+                <div id="hint" class="hint-feed">Choose a value and press submit.</div>
+            </div>
+            
+            <div class="game-buttons">
+                <button id="restart" class="btn-control primary-ctrl" style="display: none;">Play Again</button>
+                <button id="backToHome" class="btn-control secondary-ctrl">Main Menu</button>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2026 GURRAM SHESWANTH. All Rights Reserved. <br>
+            Crafted with 💖 for learning and coding exploration
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

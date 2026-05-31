@@ -1,0 +1,12 @@
+{
+  "name": "number-guessing-game",
+  "version": "1.0.0",
+  "description": "Number Guessing Game - Detective Mode",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 3000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
